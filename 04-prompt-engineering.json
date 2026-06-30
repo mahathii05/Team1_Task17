@@ -1,0 +1,283 @@
+{
+  "prompt": "Create a 2-module course on prompt engineering for beginners, covering foundational prompt structure through advanced techniques like chain-of-thought reasoning and prompt chaining.",
+  "output": {
+    "course": {
+      "title": "Prompt Engineering for Beginners",
+      "description": "A two-module course teaching admins and learners how to write effective prompts for AI language models, from foundational structure to advanced techniques like chain-of-thought reasoning and prompt chaining.",
+      "durationDays": 14,
+      "status": "draft",
+      "modules": [
+        {
+          "title": "Foundations of Prompt Engineering",
+          "description": "Core concepts and structures behind writing effective prompts for AI language models, covering prompt anatomy, zero-shot vs few-shot strategies, and common mistakes to avoid.",
+          "sortOrder": 1,
+          "tier": "free",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "What Is Prompt Engineering?",
+              "contentBody": "## Introduction\n\n**Prompt engineering** is the practice of designing and refining the instructions you give to an AI language model so that it produces the output you actually want. Rather than treating an AI like a search engine, prompt engineering treats it like a highly capable but very literal collaborator \u2014 one that does exactly what you say, not necessarily what you mean.\n\n## Why It Matters\n\nLarge language models generate text by predicting the most likely next words based on the input they receive. This means the **wording, structure, and context** of your prompt directly shapes the quality of the response. A vague prompt like \"write about dogs\" might produce generic filler, while a well-engineered prompt like \"write a 150-word product description for a dog harness aimed at hiking enthusiasts\" produces something usable immediately.\n\n## Core Skills Involved\n\n- **Clarity**: stating exactly what you want, in what format, and for what audience\n- **Context-setting**: giving the model relevant background information it needs\n- **Constraint-setting**: specifying length, tone, structure, or things to avoid\n- **Iteration**: treating the first response as a draft and refining the prompt based on what came back\n\n## A Simple Example\n\nCompare these two prompts:\n\n1. \"Explain photosynthesis.\"\n2. \"Explain photosynthesis to a 10-year-old in three short paragraphs, using a simple analogy.\"\n\nThe second prompt produces a far more usable, targeted answer because it specifies **audience, length, and approach**.\n\n## Key Takeaway\n\nPrompt engineering is not about tricking the AI \u2014 it's about communicating clearly enough that the model's pattern-matching abilities are pointed in exactly the right direction.",
+              "durationMins": 18,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Write Your First Prompt",
+                  "description": "Write two versions of a prompt asking an AI to summarize a news article \u2014 one vague, one detailed \u2014 and compare the outputs.",
+                  "category": "Coding",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Anatomy of a Good Prompt",
+              "contentBody": "## Breaking Down a Prompt\n\nMost effective prompts share a common structure, even if the wording varies. Understanding these building blocks helps you construct better prompts on the fly rather than relying on guesswork.\n\n## The Four Core Components\n\n- **Task**: a clear verb-driven instruction, such as \"summarize,\" \"translate,\" \"classify,\" or \"generate\"\n- **Context**: background information the model needs \u2014 source text, audience, prior conversation, or domain details\n- **Constraints**: rules about format, length, tone, style, or things explicitly excluded\n- **Examples**: optional sample inputs and outputs that show the model the exact pattern you expect\n\n## Why Structure Beats Length\n\nA common misconception is that longer prompts are always better. In reality, a short prompt with all four components arranged clearly often outperforms a long, rambling one. The model benefits more from **precision** than from volume.\n\n## Worked Example\n\n\"**Task**: Summarize the following article in exactly 3 bullet points. **Context**: The article is for a business newsletter aimed at non-technical readers. **Constraints**: Keep each bullet under 20 words and avoid jargon. **Article**: [text]\"\n\nThis single prompt gives the model everything it needs without ambiguity.\n\n## Ordering Matters\n\nPlacing **constraints near the end** of a prompt, right before the model starts generating, tends to improve adherence to formatting rules, since that information is freshest in the model's immediate context.\n\n## Key Takeaway\n\nTreat every prompt as a mini-specification document: task, context, constraints, and examples. Missing any one of these is usually why an output misses the mark.",
+              "durationMins": 20,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Deconstruct a Prompt",
+                  "description": "Take a prompt you've used before and rewrite it by explicitly labeling its Task, Context, Constraints, and Examples sections.",
+                  "category": "Coding",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Zero-Shot vs Few-Shot Prompting",
+              "contentBody": "## Two Core Strategies\n\nWhen asking a model to perform a task, you generally choose between **zero-shot** and **few-shot** prompting. Knowing when to use each is one of the most practical skills in prompt engineering.\n\n## Zero-Shot Prompting\n\nZero-shot prompting means asking the model to perform a task with **no examples**, relying purely on its general training. For example: \"Classify this review as positive or negative: 'The food arrived cold and the service was slow.'\" This works well for tasks the model has seen many times during training, like sentiment classification or simple translation.\n\n## Few-Shot Prompting\n\nFew-shot prompting provides the model with **one or more example input-output pairs** before the actual task, demonstrating the exact pattern expected. This is especially useful for unusual formats, custom categories, or tasks with subtle rules that are hard to describe in words but easy to show.\n\nExample:\n```\nReview: \"Great service, friendly staff.\" -> Positive\nReview: \"Took forever and the order was wrong.\" -> Negative\nReview: \"The food arrived cold and the service was slow.\" -> ?\n```\n\n## Trade-offs\n\n- **Zero-shot** is faster to write and uses fewer tokens, but may be less reliable on niche or ambiguous tasks\n- **Few-shot** increases reliability and consistency but costs more tokens and requires you to curate good examples\n- Adding **too many examples** can sometimes bias the model toward copying example specifics rather than generalizing\n\n## Choosing Between Them\n\nStart with zero-shot. If the output is inconsistent, unstructured, or misunderstands the task, upgrade to few-shot with two or three well-chosen examples before adding more.\n\n## Key Takeaway\n\nFew-shot examples are a powerful tool for showing rather than telling, but they should be added deliberately \u2014 only once zero-shot prompting proves insufficient.",
+              "durationMins": 22,
+              "sortOrder": 3,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Compare the Two Approaches",
+                  "description": "Write a zero-shot prompt and a few-shot prompt for classifying customer support tickets by urgency, then compare consistency across five sample tickets.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Common Prompting Mistakes",
+              "contentBody": "## Why Prompts Fail\n\nEven experienced users run into the same handful of pitfalls when writing prompts. Recognizing these patterns makes it much faster to diagnose a disappointing AI response.\n\n## Mistake 1: Being Vague\n\nPrompts like \"make this better\" or \"write something about marketing\" leave too much room for interpretation. The model fills the gaps with generic, average content because it has no signal about what \"better\" or \"marketing\" specifically means to you.\n\n## Mistake 2: Overloading a Single Prompt\n\nAsking a model to \"write a blog post, generate three taglines, summarize it in one sentence, and translate it into Spanish\" in one shot often produces a weaker result on each sub-task. Breaking complex requests into **sequential, focused prompts** usually improves quality.\n\n## Mistake 3: Forgetting Format Instructions\n\nIf you need a specific output shape \u2014 a table, JSON, numbered list \u2014 and don't say so explicitly, the model will default to plain prose. Always state the **desired format** directly.\n\n## Mistake 4: Ignoring Negative Constraints\n\nTelling a model what *not* to do (\"don't use technical jargon,\" \"don't include a conclusion paragraph\") is just as important as positive instructions, especially for tone and style control.\n\n## Mistake 5: Not Iterating\n\nTreating the first response as final, rather than as a draft to refine, wastes the model's strongest capability: rapid iteration. Asking follow-up questions like \"make this 30% shorter\" or \"rewrite the second paragraph in a more casual tone\" is often faster than starting over.\n\n## A Quick Diagnostic Checklist\n\n- Did I specify the task clearly?\n- Did I give enough context?\n- Did I state format and length constraints?\n- Did I review the output and refine instead of accepting the first draft?\n\n## Key Takeaway\n\nMost disappointing AI outputs trace back to missing context or unclear constraints, not a limitation of the model itself.",
+              "durationMins": 19,
+              "sortOrder": 4,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Debug a Bad Prompt",
+                  "description": "Take a vague prompt, identify which of the five common mistakes it makes, and rewrite it to fix at least two of them.",
+                  "category": "Coding",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "Foundations of Prompt Engineering Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "What is the primary goal of prompt engineering?",
+                "options": [
+                  "To make the AI model run faster on a server",
+                  "To design instructions that reliably guide an AI toward the desired output",
+                  "To compress text so it fits within a smaller storage limit",
+                  "To translate prompts into a different programming language"
+                ],
+                "correctIndex": 1,
+                "explanation": "Prompt engineering focuses on crafting clear instructions and context so the model's output matches the user's actual intent."
+              },
+              {
+                "questionText": "Which of the following is NOT one of the four core components of a well-structured prompt?",
+                "options": [
+                  "Task",
+                  "Constraints",
+                  "Server configuration",
+                  "Context"
+                ],
+                "correctIndex": 2,
+                "explanation": "The four core components are Task, Context, Constraints, and Examples \u2014 server configuration is unrelated to prompt structure."
+              },
+              {
+                "questionText": "When should you generally upgrade from zero-shot to few-shot prompting?",
+                "options": [
+                  "Whenever the prompt is longer than two sentences",
+                  "When the task is extremely common and well understood by the model",
+                  "When zero-shot outputs are inconsistent or misunderstand the task",
+                  "Only when working with image generation models"
+                ],
+                "correctIndex": 2,
+                "explanation": "Few-shot prompting is most useful when zero-shot results prove unreliable, since examples demonstrate the exact expected pattern."
+              },
+              {
+                "questionText": "Why might overloading a single prompt with multiple unrelated sub-tasks reduce output quality?",
+                "options": [
+                  "The model becomes physically slower at generating text",
+                  "Each sub-task receives less focused attention, weakening individual results",
+                  "Models are only able to process one sentence at a time",
+                  "It causes a syntax error in the AI system"
+                ],
+                "correctIndex": 1,
+                "explanation": "Splitting complex requests into separate, focused prompts generally produces stronger results than cramming many sub-tasks into one."
+              },
+              {
+                "questionText": "What is a 'negative constraint' in a prompt?",
+                "options": [
+                  "An instruction specifying what the model should avoid doing",
+                  "A prompt written in a discouraging tone",
+                  "A numeric score below zero given to bad outputs",
+                  "A constraint that makes the prompt shorter than required"
+                ],
+                "correctIndex": 0,
+                "explanation": "Negative constraints tell the model what to avoid \u2014 such as jargon or a certain structure \u2014 complementing positive instructions."
+              }
+            ]
+          }
+        },
+        {
+          "title": "Advanced Prompting Techniques",
+          "description": "Deeper prompting strategies including chain-of-thought reasoning, persona-based prompting, multi-step prompt chaining, and systematic evaluation and iteration.",
+          "sortOrder": 2,
+          "tier": "premium",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "Chain-of-Thought Prompting",
+              "contentBody": "## What Is Chain-of-Thought Prompting?\n\n**Chain-of-thought (CoT) prompting** encourages a model to reason through a problem step by step before producing a final answer, rather than jumping straight to a conclusion. This technique significantly improves accuracy on tasks involving logic, arithmetic, or multi-step reasoning.\n\n## How It Works\n\nInstead of asking \"What is 17% of 240?\" directly, a chain-of-thought prompt might say: \"Solve this step by step, showing your reasoning before giving the final answer: What is 17% of 240?\" The model then works through intermediate steps \u2014 converting the percentage, performing the multiplication \u2014 before stating the result, which reduces careless errors.\n\n## Triggering Phrases\n\nCommon phrases that encourage step-by-step reasoning include:\n\n- \"Let's think through this step by step.\"\n- \"Show your reasoning before answering.\"\n- \"Break this problem into smaller steps first.\"\n\n## When to Use Chain-of-Thought\n\n- **Math and logic problems** where intermediate steps matter\n- **Multi-step decision-making**, such as evaluating trade-offs between options\n- **Debugging tasks**, where tracing through code logic line by line improves accuracy\n\n## When to Skip It\n\nFor simple factual lookups or short creative tasks, chain-of-thought reasoning adds unnecessary length without improving quality. Reserve it for problems with **genuine multi-step structure**.\n\n## A Practical Example\n\n\"A train travels 60 km in the first hour and 45 km in the second hour. Let's think step by step: what is its average speed over the two hours?\" This framing nudges the model to calculate total distance and total time separately before dividing, rather than guessing.\n\n## Key Takeaway\n\nChain-of-thought prompting trades a slightly longer response for substantially more reliable reasoning, making it one of the highest-value techniques for analytical tasks.",
+              "durationMins": 20,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Build a CoT Prompt",
+                  "description": "Write a chain-of-thought prompt for a multi-step word problem and compare its output against a direct, non-CoT version of the same question.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Role and Persona Prompts",
+              "contentBody": "## Giving the Model a Role\n\n**Role prompting** (also called persona prompting) involves instructing the model to respond as if it were a specific character, professional, or perspective. For example: \"You are a senior backend engineer reviewing a junior developer's pull request. Provide constructive feedback on the following code.\"\n\n## Why Roles Influence Output\n\nAssigning a role shifts the **tone, vocabulary, and focus** of the response toward what that role would naturally emphasize. A \"patient elementary school teacher\" persona produces simpler language and more analogies, while a \"skeptical financial auditor\" persona produces more cautious, detail-focused critique.\n\n## Common Use Cases\n\n- **Tone control**: \"Respond as a friendly customer support agent\" softens language automatically\n- **Expertise framing**: \"You are a constitutional law professor\" steers the model toward more rigorous, citation-aware answers\n- **Multiple perspectives**: asking the same question from two personas (e.g., \"an optimist\" and \"a risk-averse analyst\") can surface a more balanced view\n\n## Risks of Persona Prompting\n\nPersonas can sometimes cause the model to **overcommit to a stereotype** of that role rather than giving balanced, accurate information \u2014 particularly for sensitive or factual topics. Personas are best used for tone and framing, not as a substitute for fact-checking.\n\n## Combining Roles with Constraints\n\nRoles work best paired with explicit constraints: \"You are a concise technical writer. Explain this API endpoint in no more than 100 words, avoiding marketing language.\" The role sets the voice; the constraint sets the boundaries.\n\n## Key Takeaway\n\nA well-chosen persona is a lightweight, effective way to steer tone and emphasis, but it should always be combined with clear constraints to avoid drifting into caricature.",
+              "durationMins": 18,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Write Three Personas",
+                  "description": "Write the same explanatory prompt three times using three different personas (e.g., teacher, lawyer, comedian) and compare how tone and content shift.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Prompt Chaining and Pipelines",
+              "contentBody": "## What Is Prompt Chaining?\n\n**Prompt chaining** is the practice of breaking a complex task into a sequence of smaller prompts, where the output of one prompt becomes the input to the next. Instead of asking a model to do everything in a single massive instruction, you build a pipeline of focused steps.\n\n## Why Chain Prompts?\n\nSingle mega-prompts often produce shallow results because the model must juggle many goals at once. Chaining allows each step to be **optimized independently**, checked for quality, and corrected before moving to the next stage.\n\n## Example Pipeline\n\nConsider generating a research summary report:\n\n1. **Step 1**: Extract key facts and figures from a raw source document\n2. **Step 2**: Organize the extracted facts into themed categories\n3. **Step 3**: Write a polished summary paragraph for each category\n4. **Step 4**: Generate an executive summary from the polished paragraphs\n\nEach step is a separate, focused prompt, and a human (or automated check) can review intermediate outputs before proceeding.\n\n## Benefits of Chaining\n\n- **Error isolation**: if step 3 fails, you don't need to redo steps 1 and 2\n- **Higher quality per step**: each prompt has a single clear job\n- **Reusability**: individual steps (like \"extract key facts\") can be reused across different pipelines\n\n## Designing a Good Chain\n\nA good chain keeps each step's **input and output format explicit**, so the next prompt can reliably parse it \u2014 for instance, requesting JSON output at each stage rather than free-form prose.\n\n## Key Takeaway\n\nTreating complex tasks as a pipeline of small, well-defined prompts \u2014 rather than one giant instruction \u2014 produces more reliable, debuggable, and reusable results.",
+              "durationMins": 21,
+              "sortOrder": 3,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Design a 3-Step Chain",
+                  "description": "Design a three-step prompt chain for turning raw meeting notes into a formatted action-item list, specifying the input and output format of each step.",
+                  "category": "Coding",
+                  "xp": 20,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Evaluating and Iterating on Prompts",
+              "contentBody": "## Why Evaluation Matters\n\nWriting a prompt is rarely a one-shot process. Even experienced prompt engineers treat their first attempt as a **draft to be tested and refined**, especially for prompts that will run repeatedly in production systems.\n\n## Defining Success Criteria\n\nBefore evaluating a prompt, decide what \"good\" looks like. Useful criteria include:\n\n- **Accuracy**: does the output contain correct, relevant information?\n- **Format adherence**: does it match the requested structure exactly?\n- **Consistency**: does the same prompt produce similarly good results across different inputs?\n- **Tone fit**: does the language match the intended audience?\n\n## Testing with Varied Inputs\n\nA prompt that works on one example may fail on edge cases. Testing against a **small but diverse set of inputs** \u2014 including unusual, ambiguous, or edge-case examples \u2014 reveals weaknesses that a single test would miss.\n\n## Iteration Techniques\n\n- **Add missing constraints** when outputs are inconsistent in format or length\n- **Add or refine examples** when the model misunderstands the intended pattern\n- **Simplify the prompt** when responses become overly verbose or off-topic\n- **Adjust ordering** by moving critical instructions closer to the end of the prompt\n\n## Tracking Changes\n\nKeeping a simple log of prompt versions alongside example outputs makes it much easier to identify which specific change improved (or worsened) results, rather than relying on memory.\n\n## Key Takeaway\n\nPrompt engineering is an iterative discipline: define what success looks like, test broadly, and refine systematically rather than guessing at improvements.",
+              "durationMins": 20,
+              "sortOrder": 4,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Iterate on a Prompt",
+                  "description": "Take a prompt that produced inconsistent results, define three success criteria for it, test it against three different inputs, and revise it based on the results.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "Advanced Prompting Techniques Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "What is the main benefit of chain-of-thought prompting?",
+                "options": [
+                  "It makes responses shorter and faster to generate",
+                  "It improves accuracy on multi-step reasoning and logic tasks",
+                  "It guarantees the model never makes a factual error",
+                  "It removes the need for any context in the prompt"
+                ],
+                "correctIndex": 1,
+                "explanation": "Chain-of-thought prompting improves reliability on reasoning-heavy tasks by encouraging the model to work through intermediate steps."
+              },
+              {
+                "questionText": "What is a potential risk of relying heavily on persona prompting for factual topics?",
+                "options": [
+                  "The model may refuse to respond entirely",
+                  "The model may overcommit to a stereotype rather than staying balanced and accurate",
+                  "The response will always be written in a foreign language",
+                  "Persona prompts are not supported by any AI model"
+                ],
+                "correctIndex": 1,
+                "explanation": "Personas shift tone effectively but can push the model toward exaggerated or one-sided framing, especially for sensitive or factual content."
+              },
+              {
+                "questionText": "In prompt chaining, why is it useful to request a consistent output format like JSON at each step?",
+                "options": [
+                  "JSON is the only format AI models can generate",
+                  "It makes each step's output easier for the next prompt to reliably parse",
+                  "It reduces the total number of words in the response",
+                  "It prevents the model from using bullet points"
+                ],
+                "correctIndex": 1,
+                "explanation": "Explicit, consistent formats between chained steps make it easier to pass outputs reliably into the next prompt in the pipeline."
+              },
+              {
+                "questionText": "Which of these is a useful success criterion when evaluating a prompt?",
+                "options": [
+                  "Whether the response uses the word 'AI' at least once",
+                  "Whether the output is the longest possible response",
+                  "Whether the output consistently matches the requested format and tone",
+                  "Whether the prompt was typed quickly"
+                ],
+                "correctIndex": 2,
+                "explanation": "Useful evaluation criteria include accuracy, format adherence, consistency, and tone fit \u2014 not arbitrary surface features."
+              },
+              {
+                "questionText": "What is a recommended first step when a prompt produces inconsistent formatting across runs?",
+                "options": [
+                  "Abandon the prompt and switch to a different AI model entirely",
+                  "Add explicit formatting constraints or examples to the prompt",
+                  "Make the prompt as short as a single word",
+                  "Remove all context from the prompt"
+                ],
+                "correctIndex": 1,
+                "explanation": "Adding clearer constraints or illustrative examples is the standard fix for inconsistent formatting, rather than discarding the prompt."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

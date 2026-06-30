@@ -1,0 +1,289 @@
+{
+  "prompt": "Create a 3-module, tiered data science course where the first module is free and the remaining modules are premium, covering data science fundamentals, data cleaning and exploration, and an introduction to machine learning and result communication.",
+  "output": {
+    "course": {
+      "title": "Data Science Essentials",
+      "description": "A three-module, tiered course covering the fundamentals of data science, data cleaning and exploration, and an introduction to machine learning and result communication. The first module is free; the remaining modules are premium.",
+      "durationDays": 18,
+      "status": "draft",
+      "modules": [
+        {
+          "title": "Introduction to Data Science",
+          "description": "Foundational concepts covering what data science is, the standard project workflow, and the types and sources of data analysts work with daily.",
+          "sortOrder": 1,
+          "tier": "free",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "What Is Data Science?",
+              "contentBody": "## Defining the Field\n\n**Data science** is the practice of extracting useful knowledge and insight from data using a mix of statistics, programming, and domain expertise. It sits at the intersection of three skill areas: **mathematics/statistics**, **computer science**, and **subject-matter knowledge** of the problem being solved.\n\n## The Data Science Workflow\n\nA typical data science project follows a repeatable cycle:\n\n- **Collect**: gather data from databases, APIs, sensors, or files\n- **Clean**: handle missing values, duplicates, and inconsistent formatting\n- **Explore**: use summary statistics and visualizations to understand patterns\n- **Model**: apply statistical or machine learning techniques to answer a question\n- **Communicate**: present findings clearly to stakeholders, often with charts or dashboards\n\n## Why It Matters\n\nOrganizations generate enormous amounts of data \u2014 transactions, clicks, sensor readings \u2014 but raw data has little value on its own. Data science turns that raw material into **decisions**: which customers are likely to churn, which product feature to prioritize, or where a supply chain is breaking down.\n\n## Tools of the Trade\n\nCommon tools include **Python** and **R** for analysis, **SQL** for querying databases, and libraries like pandas, NumPy, and scikit-learn for data manipulation and modeling. Visualization tools like Matplotlib or Tableau help communicate findings.\n\n## A Simple Example\n\nA retail company notices declining sales in one region. A data scientist might pull transaction data, segment it by store and product category, and discover that sales dropped specifically for one product line after a price change \u2014 turning a vague complaint into an actionable, specific finding.\n\n## Key Takeaway\n\nData science is fundamentally about turning raw, messy data into clear, actionable insight through a structured, repeatable process.",
+              "durationMins": 16,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Map a Workflow",
+                  "description": "Pick a real-world business question and outline how you would move through the Collect, Clean, Explore, Model, and Communicate stages to answer it.",
+                  "category": "Reading",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Types of Data and Data Sources",
+              "contentBody": "## Structured vs Unstructured Data\n\nData generally falls into two broad categories. **Structured data** is organized into rows and columns, like a spreadsheet or a SQL database table \u2014 customer records, sales transactions, sensor logs. **Unstructured data** lacks a fixed format, such as emails, images, audio recordings, or social media posts, and typically requires extra processing before analysis.\n\n## Common Data Sources\n\n- **Databases**: relational systems like PostgreSQL or MySQL, queried with SQL\n- **APIs**: web services that return data in formats like JSON, often used for live or third-party data\n- **Files**: CSV, Excel, or JSON files shared directly between teams\n- **Web scraping**: programmatically extracting data from websites when no API is available\n- **Sensors and logs**: IoT devices, application logs, or website analytics generating continuous data streams\n\n## Data Types Within a Dataset\n\nWithin structured data, individual columns typically hold one of several types:\n\n- **Numerical**: continuous values like price or temperature, or discrete counts like number of orders\n- **Categorical**: a fixed set of labels, like \"Small / Medium / Large\"\n- **Datetime**: timestamps or dates used for trend and time-series analysis\n- **Text**: free-form strings, such as customer reviews\n\n## Why This Classification Matters\n\nThe type of data determines which statistical methods and visualizations are appropriate. Averaging a categorical column makes no sense, while a bar chart is often a poor choice for continuous numerical trends over time \u2014 a line chart fits better.\n\n## Key Takeaway\n\nCorrectly identifying whether data is structured or unstructured, and what type each column represents, is the foundation for choosing the right cleaning, analysis, and visualization techniques later in a project.",
+              "durationMins": 17,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Classify a Dataset",
+                  "description": "List five columns from any dataset you know (real or hypothetical) and classify each as numerical, categorical, datetime, or text.",
+                  "category": "Practice",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "Data Science Fundamentals Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "Which three areas does data science typically combine?",
+                "options": [
+                  "Statistics, computer science, and domain expertise",
+                  "Marketing, sales, and human resources",
+                  "Hardware design, networking, and cybersecurity",
+                  "Accounting, law, and logistics"
+                ],
+                "correctIndex": 0,
+                "explanation": "Data science sits at the intersection of statistics/mathematics, computer science, and subject-matter (domain) expertise."
+              },
+              {
+                "questionText": "What is the correct order of the typical data science workflow?",
+                "options": [
+                  "Model, Collect, Communicate, Clean, Explore",
+                  "Collect, Clean, Explore, Model, Communicate",
+                  "Communicate, Model, Clean, Collect, Explore",
+                  "Explore, Model, Collect, Communicate, Clean"
+                ],
+                "correctIndex": 1,
+                "explanation": "The standard workflow moves from collecting raw data, to cleaning it, exploring patterns, building models, and finally communicating results."
+              },
+              {
+                "questionText": "Which of the following is an example of unstructured data?",
+                "options": [
+                  "A spreadsheet of monthly sales totals by region",
+                  "A SQL table of customer order records",
+                  "A folder of customer support emails",
+                  "A CSV file of sensor temperature readings"
+                ],
+                "correctIndex": 2,
+                "explanation": "Emails lack a fixed row-and-column format and require extra processing, making them unstructured data, unlike tables or CSV files."
+              },
+              {
+                "questionText": "Which data type would a column like 'Order Date' typically be classified as?",
+                "options": [
+                  "Categorical",
+                  "Numerical",
+                  "Datetime",
+                  "Text"
+                ],
+                "correctIndex": 2,
+                "explanation": "A date or timestamp column is classified as datetime, which is commonly used for trend and time-series analysis."
+              }
+            ]
+          }
+        },
+        {
+          "title": "Data Cleaning and Exploration",
+          "description": "Practical techniques for cleaning messy real-world datasets and exploring them visually and statistically before modeling.",
+          "sortOrder": 2,
+          "tier": "premium",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "Data Cleaning and Preprocessing",
+              "contentBody": "## Why Clean Data First\n\nReal-world datasets are rarely ready to analyze straight away. They often contain **missing values, duplicate rows, inconsistent formatting, and outliers** that can distort results if left unaddressed. Data cleaning is typically the most time-consuming part of any data science project, but skipping it produces unreliable conclusions.\n\n## Handling Missing Values\n\nCommon strategies include:\n\n- **Deletion**: removing rows or columns with too many missing values, when the loss of data is small\n- **Imputation**: filling gaps with the column mean, median, or a more sophisticated estimate based on other columns\n- **Flagging**: adding a separate indicator column noting that a value was missing, when the absence itself might be meaningful\n\n## Removing Duplicates and Inconsistencies\n\nDuplicate records \u2014 the same customer entered twice, for example \u2014 inflate counts and skew averages. Inconsistent formatting, like \"NY,\" \"New York,\" and \"ny\" all representing the same value, must be standardized before grouping or filtering data accurately.\n\n## Detecting Outliers\n\nOutliers are unusually extreme values that can heavily distort averages and models. Common detection methods include the **interquartile range (IQR) rule** and **z-scores**, which flag points far from the typical range. Not every outlier should be removed \u2014 some represent genuine, important events.\n\n## Feature Scaling\n\nMany machine learning algorithms perform better when numerical features are on a similar scale. **Normalization** rescales values to a 0\u20131 range, while **standardization** rescales values to have a mean of 0 and standard deviation of 1.\n\n## Key Takeaway\n\nCareful, systematic cleaning \u2014 addressing missing values, duplicates, inconsistencies, and outliers \u2014 is what makes every later analysis or model trustworthy.",
+              "durationMins": 22,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Clean a Sample Dataset",
+                  "description": "Take a small CSV with intentionally messy data (duplicates, missing values, inconsistent labels) and write the cleaning steps you would apply, in order.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Exploratory Data Analysis (EDA)",
+              "contentBody": "## What Is EDA?\n\n**Exploratory data analysis** is the process of summarizing and visualizing a dataset to understand its structure, spot patterns, and form hypotheses before building any formal model. It is often described as \"getting to know your data\" before drawing conclusions from it.\n\n## Summary Statistics\n\nBasic descriptive statistics give a fast overview of a dataset:\n\n- **Central tendency**: mean, median, and mode describe a \"typical\" value\n- **Spread**: standard deviation and range describe how varied the data is\n- **Distribution shape**: skewness indicates whether data leans toward one side\n\n## Visualization Techniques\n\n- **Histograms**: show the distribution of a single numerical variable\n- **Box plots**: highlight spread, median, and potential outliers at a glance\n- **Scatter plots**: reveal relationships between two numerical variables\n- **Bar charts**: compare values across categorical groups\n- **Correlation heatmaps**: show how strongly pairs of numerical variables move together\n\n## Looking for Relationships\n\nEDA often involves checking whether two variables are related \u2014 for example, whether higher marketing spend correlates with higher sales. A scatter plot combined with a correlation coefficient gives a quick first signal, though correlation alone never proves causation.\n\n## Forming Hypotheses\n\nGood EDA generates testable questions: \"Do customers in Region A spend more on average than Region B?\" These questions guide which statistical tests or models to apply next, rather than jumping straight into modeling without understanding the data's quirks.\n\n## Key Takeaway\n\nEDA is the bridge between raw, cleaned data and meaningful modeling \u2014 skipping it often leads to models built on flawed assumptions about what the data actually looks like.",
+              "durationMins": 20,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Run an EDA Pass",
+                  "description": "Using any dataset of your choice, compute summary statistics for two numerical columns and create one chart that reveals a pattern or relationship.",
+                  "category": "Practice",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "Cleaning and Exploration Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "Why is data cleaning typically considered the most time-consuming step in a data science project?",
+                "options": [
+                  "Because cleaning requires expensive specialized hardware",
+                  "Because real-world data often contains missing values, duplicates, and inconsistencies that must be carefully resolved",
+                  "Because cleaning always requires rewriting the entire dataset from scratch by hand",
+                  "Because data cleaning cannot be automated in any way"
+                ],
+                "correctIndex": 1,
+                "explanation": "Real-world datasets are messy, and resolving missing values, duplicates, and inconsistent formatting takes significant careful effort."
+              },
+              {
+                "questionText": "Which technique involves filling in missing values using the column mean or median?",
+                "options": [
+                  "Deletion",
+                  "Imputation",
+                  "Normalization",
+                  "Standardization"
+                ],
+                "correctIndex": 1,
+                "explanation": "Imputation refers to filling missing values with an estimate, such as the column's mean or median, rather than removing the data."
+              },
+              {
+                "questionText": "What is the main purpose of exploratory data analysis (EDA)?",
+                "options": [
+                  "To deploy a finished model into production",
+                  "To summarize and visualize data to understand patterns before formal modeling",
+                  "To permanently delete unnecessary columns from a database",
+                  "To write the final report for stakeholders"
+                ],
+                "correctIndex": 1,
+                "explanation": "EDA is about understanding a dataset's structure and patterns through statistics and visualization before building any model."
+              },
+              {
+                "questionText": "Which chart type is best suited for revealing the relationship between two numerical variables?",
+                "options": [
+                  "Bar chart",
+                  "Scatter plot",
+                  "Pie chart",
+                  "Box plot"
+                ],
+                "correctIndex": 1,
+                "explanation": "Scatter plots plot two numerical variables against each other, making them ideal for spotting relationships or correlations."
+              }
+            ]
+          }
+        },
+        {
+          "title": "Modeling and Communicating Results",
+          "description": "An introduction to core machine learning concepts and how to effectively communicate data science findings to both technical and non-technical audiences.",
+          "sortOrder": 3,
+          "tier": "premium",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "Introduction to Machine Learning Models",
+              "contentBody": "## What Is Machine Learning?\n\n**Machine learning** is a subset of data science where algorithms learn patterns directly from data rather than following explicitly programmed rules. Instead of writing rules like \"if income > X and age > Y, approve the loan,\" a machine learning model learns these patterns from historical examples of approved and rejected loans.\n\n## Supervised vs Unsupervised Learning\n\n- **Supervised learning**: the model learns from labeled data, where the correct answer is already known \u2014 predicting house prices from past sales is a classic example\n- **Unsupervised learning**: the model finds structure in unlabeled data, such as grouping customers into segments based on purchasing behavior, with no predefined \"correct\" grouping\n\n## Common Supervised Tasks\n\n- **Regression**: predicting a continuous numerical value, like price or temperature\n- **Classification**: predicting a category, like \"spam\" or \"not spam\"\n\n## A Simple Workflow\n\n1. **Split** the data into training and test sets\n2. **Train** the model on the training set so it learns patterns\n3. **Evaluate** performance on the unseen test set to check generalization\n4. **Tune** the model's settings to improve performance\n5. **Deploy** the model so it can make predictions on new, real data\n\n## Avoiding Overfitting\n\nA model that performs extremely well on training data but poorly on new data has likely **overfit** \u2014 memorized noise rather than learning generalizable patterns. Using a separate test set is the primary safeguard against this.\n\n## Key Takeaway\n\nMachine learning automates pattern discovery from data, but its reliability depends entirely on careful evaluation against data the model has never seen before.",
+              "durationMins": 23,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Identify Supervised vs Unsupervised",
+                  "description": "List three real-world prediction problems and classify each as supervised regression, supervised classification, or unsupervised learning, explaining your reasoning.",
+                  "category": "Reading",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Communicating Data Science Results",
+              "contentBody": "## Why Communication Is Part of the Job\n\nA brilliant analysis that nobody understands or acts on has little real-world value. Communicating findings clearly to non-technical stakeholders is just as important as the technical analysis itself, and is often what separates impactful data scientists from purely technical ones.\n\n## Know Your Audience\n\nBefore presenting results, consider who will read them. **Executives** typically want a short summary with clear business implications, while **technical teams** may want methodology details and confidence intervals. Tailoring the level of detail avoids both overwhelming and underinforming your audience.\n\n## Choosing the Right Visualization\n\n- Use **line charts** for trends over time\n- Use **bar charts** for comparisons across categories\n- Use **scatter plots** for relationships between two variables\n- Avoid **pie charts** with more than four or five slices, as they become hard to read accurately\n\n## Leading With the Insight\n\nA common mistake is structuring a presentation chronologically, walking through every analysis step before revealing the conclusion. A stronger approach **leads with the key finding** first \u2014 \"Customer churn dropped 12% after the new onboarding flow\" \u2014 and uses supporting charts and methodology afterward for those who want detail.\n\n## Being Honest About Limitations\n\nGood communication includes being transparent about a model's **confidence level, sample size, and known limitations**, rather than overstating certainty. Stakeholders make better decisions when they understand both what the data shows and how much to trust it.\n\n## Key Takeaway\n\nClear, audience-appropriate communication \u2014 leading with the insight and being honest about limitations \u2014 turns technical analysis into decisions stakeholders can actually act on.",
+              "durationMins": 19,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Write an Executive Summary",
+                  "description": "Take any analysis finding (real or hypothetical) and write a 3-sentence executive summary that leads with the key insight before any methodology detail.",
+                  "category": "Practice",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "Modeling and Communication Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "What distinguishes supervised learning from unsupervised learning?",
+                "options": [
+                  "Supervised learning requires no data at all",
+                  "Supervised learning uses labeled data with known correct answers, while unsupervised learning finds structure in unlabeled data",
+                  "Unsupervised learning can only be used for image data",
+                  "Supervised learning is always faster to train"
+                ],
+                "correctIndex": 1,
+                "explanation": "Supervised learning relies on labeled examples with known outcomes, whereas unsupervised learning discovers patterns without predefined labels."
+              },
+              {
+                "questionText": "What does it mean when a model has 'overfit' to its training data?",
+                "options": [
+                  "The model trained too quickly to be useful",
+                  "The model performs well on training data but poorly on new, unseen data",
+                  "The model was trained using too little computing power",
+                  "The model only works with categorical data"
+                ],
+                "correctIndex": 1,
+                "explanation": "Overfitting occurs when a model memorizes noise or specifics of the training set rather than learning patterns that generalize."
+              },
+              {
+                "questionText": "When presenting data science findings to executives, what is generally the most effective structure?",
+                "options": [
+                  "Walk through every analysis step chronologically before revealing any conclusion",
+                  "Lead with the key insight first, followed by supporting detail for those who want it",
+                  "Present only raw data tables with no narrative",
+                  "Use as many pie charts as possible regardless of category count"
+                ],
+                "correctIndex": 1,
+                "explanation": "Leading with the key finding helps busy stakeholders grasp the takeaway immediately, with supporting detail available afterward."
+              },
+              {
+                "questionText": "Why is it important to disclose a model's limitations and confidence level to stakeholders?",
+                "options": [
+                  "It is legally required in every country",
+                  "It helps stakeholders make better-informed decisions rather than overestimating certainty",
+                  "It guarantees the model will never make mistakes",
+                  "It removes the need for any further testing"
+                ],
+                "correctIndex": 1,
+                "explanation": "Transparency about confidence and limitations allows stakeholders to weigh the analysis appropriately rather than over-trusting it."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

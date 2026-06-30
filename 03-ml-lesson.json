@@ -1,0 +1,28 @@
+{
+  "prompt": "Create a single introductory lesson on what machine learning is, for absolute beginners.",
+  "output": {
+    "lesson": {
+      "title": "What Is Machine Learning?",
+      "contentBody": "## Introduction\n\nMachine learning (ML) is a branch of artificial intelligence that allows computers to **learn patterns from data** instead of following rules that a programmer writes by hand. Rather than telling a computer exactly *how* to solve a problem step by step, we show it many examples and let it figure out the underlying pattern on its own.\n\n## A Simple Example\n\nImagine you want a program that can tell the difference between pictures of cats and dogs. Writing explicit rules (\"if the ears are pointy, it's a cat\") quickly becomes impossible because real photos vary too much. Instead, an ML model is shown thousands of labeled cat and dog photos, and it gradually learns which visual features tend to separate the two categories.\n\n## The Three Main Types\n\n- **Supervised learning**: the model learns from labeled examples, like emails marked \"spam\" or \"not spam.\"\n- **Unsupervised learning**: the model finds hidden structure in unlabeled data, such as grouping customers with similar shopping habits.\n- **Reinforcement learning**: the model learns by trial and error, receiving rewards or penalties for its actions, similar to how a game-playing AI improves over many rounds.\n\n## Why It Matters\n\nMachine learning powers many tools used every day, including spam filters, recommendation systems, voice assistants, and fraud detection. Understanding the basic idea \u2014 **learning from data rather than fixed rules** \u2014 is the foundation for everything else you'll study in this field.\n\n## Key Terms to Remember\n\n- **Model**: the mathematical system that has learned patterns from data.\n- **Training**: the process of feeding data to a model so it can learn.\n- **Prediction**: the model's output when given new, unseen data.\n\nIn the next lessons, you'll explore each learning type in more depth and start working with real datasets.",
+      "durationMins": 15,
+      "sortOrder": 1,
+      "status": "draft",
+      "tasks": [
+        {
+          "title": "Read: Types of Machine Learning",
+          "description": "Read a short external article comparing supervised, unsupervised, and reinforcement learning, and write two sentences summarizing the key difference between supervised and unsupervised learning.",
+          "category": "Reading",
+          "xp": 10,
+          "status": "draft"
+        },
+        {
+          "title": "Read: Real-World ML Applications",
+          "description": "Read about three everyday products that use machine learning (e.g. spam filters, recommendation engines, voice assistants) and list one example of each in your own words.",
+          "category": "Reading",
+          "xp": 10,
+          "status": "draft"
+        }
+      ]
+    }
+  }
+}

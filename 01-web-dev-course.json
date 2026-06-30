@@ -1,0 +1,254 @@
+{
+  "prompt": "Create a 2-week course on web development for beginners, covering HTML, CSS, and JavaScript basics.",
+  "output": {
+    "course": {
+      "title": "Web Development for Beginners",
+      "description": "A hands-on introduction to building websites from scratch, covering HTML structure, CSS styling and layout, and core JavaScript programming concepts for absolute beginners.",
+      "durationDays": 14,
+      "status": "draft",
+      "modules": [
+        {
+          "title": "HTML & CSS Foundations",
+          "description": "Learn how to structure web pages with HTML and style them with CSS, including modern layout techniques like Flexbox.",
+          "sortOrder": 1,
+          "tier": "free",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "Introduction to HTML Structure",
+              "contentBody": "# Introduction to HTML Structure\n\nHTML (HyperText Markup Language) is the **skeleton** of every web page. It describes the structure and meaning of content using a system of nested *elements*, each defined by an opening and closing **tag**.\n\n## The Basic Document\n\nEvery HTML page starts with a standard structure:\n\n- `<!DOCTYPE html>` tells the browser which version of HTML to use\n- `<html>` wraps the entire page\n- `<head>` holds metadata like the page title and linked stylesheets\n- `<body>` contains everything visible to the user\n\n## Common Elements\n\nInside the `<body>`, you'll use elements to organize content:\n\n- **Headings** (`<h1>` to `<h6>`) create titles and section headers, with `<h1>` being the most important\n- **Paragraphs** (`<p>`) hold blocks of text\n- **Links** (`<a>`) connect pages together using the `href` attribute\n- **Images** (`<img>`) embed pictures using the `src` attribute\n- **Lists** (`<ul>`, `<ol>`, `<li>`) group related items\n\n## Semantic HTML\n\nModern HTML encourages **semantic tags** like `<header>`, `<nav>`, `<main>`, and `<footer>` instead of generic `<div>` elements wherever possible. Semantic tags describe *what* content is, not just how it looks, which improves accessibility for screen readers and helps search engines understand your page.\n\n## Nesting and Attributes\n\nElements can be nested inside one another to build complex structures, and most elements accept **attributes** — extra information written inside the opening tag, such as `class`, `id`, or `alt`. Attributes don't display directly but control behavior, styling hooks, or accessibility text.\n\nUnderstanding HTML structure is the foundation for everything else in web development, since CSS and JavaScript both operate on the elements HTML creates.",
+              "durationMins": 25,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Read: Anatomy of an HTML Document",
+                  "description": "Read through the lesson notes and identify the purpose of the <head> and <body> sections in your own words.",
+                  "category": "Reading",
+                  "xp": 5,
+                  "status": "draft"
+                },
+                {
+                  "title": "Build a Simple Profile Page",
+                  "description": "Create an HTML file with a heading, a paragraph about yourself, an image, and a list of three hobbies using proper semantic tags.",
+                  "category": "Coding",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Styling with CSS Basics",
+              "contentBody": "# Styling with CSS Basics\n\nCSS (Cascading Style Sheets) controls how HTML elements look — colors, fonts, spacing, and positioning. Without CSS, every page would be plain black text on a white background.\n\n## Ways to Add CSS\n\nThere are three ways to apply styles:\n\n- **Inline styles** using the `style` attribute directly on an element\n- **Internal styles** inside a `<style>` tag in the document head\n- **External stylesheets** linked via `<link rel=\"stylesheet\">`, which is the recommended approach for real projects\n\n## Selectors\n\nCSS rules begin with a **selector** that targets HTML elements:\n\n- Element selectors target tags directly, like `p { }`\n- Class selectors use a dot, like `.card { }`, and can apply to many elements\n- ID selectors use a hash, like `#header { }`, and should be unique per page\n\n## The Box Model\n\nEvery HTML element is treated as a rectangular **box** made up of four layers, from inside out: *content*, *padding*, *border*, and *margin*. Understanding this model is essential — padding adds space inside an element's border, while margin adds space outside it, pushing neighboring elements away.\n\n## Common Properties\n\nSome properties you'll use constantly include `color` and `background-color` for appearance, `font-size` and `font-family` for typography, and `width`/`height` for sizing. The `display` property also controls how an element behaves in the layout flow, such as `block`, `inline`, or `flex`.\n\n## Cascading and Specificity\n\nThe \"cascading\" in CSS means that when multiple rules target the same element, the browser uses a set of rules — based on **specificity** and source order — to decide which style wins. More specific selectors, like an ID, generally override less specific ones, like an element selector.\n\nMastering these basics lets you transform raw HTML into a visually polished page.",
+              "durationMins": 30,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Practice: Style the Profile Page",
+                  "description": "Apply an external stylesheet to your profile page from the previous lesson, changing colors, fonts, and spacing using class selectors.",
+                  "category": "Practice",
+                  "xp": 15,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Building Layouts with Flexbox",
+              "contentBody": "# Building Layouts with Flexbox\n\nFlexbox is a CSS layout system designed to arrange items in a single row or column, automatically handling spacing and alignment without complicated calculations.\n\n## Activating Flexbox\n\nTo use Flexbox, set `display: flex` on a **container** element. Every direct child of that container automatically becomes a *flex item*, lining up in a row by default.\n\n## Controlling Direction\n\nThe `flex-direction` property decides whether items flow as a `row` (default) or a `column`. This single property is often all you need to switch between horizontal navigation bars and vertical stacked menus.\n\n## Aligning Items\n\nTwo properties handle most alignment needs:\n\n- `justify-content` aligns items along the **main axis** (horizontally in a row), with values like `flex-start`, `center`, `space-between`, and `space-around`\n- `align-items` aligns items along the **cross axis** (vertically in a row), with values like `flex-start`, `center`, and `stretch`\n\n## Controlling Individual Items\n\nFlex items can also be controlled individually using the `flex-grow`, `flex-shrink`, and `flex-basis` properties (often combined into the shorthand `flex`). A common pattern is `flex: 1`, which tells an item to grow and fill any available space equally with its siblings.\n\n## Wrapping Content\n\nBy default, flex items try to fit on one line, which can cause overflow on smaller screens. Setting `flex-wrap: wrap` allows items to move onto new lines when there isn't enough room, making layouts more **responsive**.\n\n## Why Flexbox Matters\n\nBefore Flexbox, developers relied on floats and complex positioning hacks to build layouts like navigation bars, card grids, and centered content. Flexbox replaces most of that complexity with a small, predictable set of properties, making it one of the most widely used tools in modern CSS layout work.",
+              "durationMins": 30,
+              "sortOrder": 3,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Coding: Build a Flexbox Navbar",
+                  "description": "Create a horizontal navigation bar with a logo on the left and three links on the right using Flexbox alignment properties.",
+                  "category": "Coding",
+                  "xp": 20,
+                  "status": "draft"
+                },
+                {
+                  "title": "Read: Flexbox vs Block Layout",
+                  "description": "Read a short comparison of traditional block layout and Flexbox, and note two situations where Flexbox is the better choice.",
+                  "category": "Reading",
+                  "xp": 5,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "HTML & CSS Foundations Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "Which HTML tag is used to hold metadata such as the page title and linked stylesheets?",
+                "options": ["<body>", "<head>", "<meta>", "<title>"],
+                "correctIndex": 1,
+                "explanation": "The <head> tag contains metadata like the title and stylesheet links, while visible content goes in <body>."
+              },
+              {
+                "questionText": "In the CSS box model, what does 'padding' refer to?",
+                "options": [
+                  "The space outside an element's border, separating it from other elements",
+                  "The line surrounding an element's content and padding",
+                  "The space between an element's content and its border",
+                  "The total width of an element including all layers"
+                ],
+                "correctIndex": 2,
+                "explanation": "Padding is the space inside the border, between the content and the border itself; margin is the space outside the border."
+              },
+              {
+                "questionText": "Which CSS property activates Flexbox layout on a container?",
+                "options": ["display: flex", "position: flex", "layout: flex", "flex: container"],
+                "correctIndex": 0,
+                "explanation": "Setting display: flex on a container turns its direct children into flex items."
+              },
+              {
+                "questionText": "Why are semantic HTML tags like <nav> and <footer> preferred over generic <div> elements?",
+                "options": [
+                  "They automatically apply default CSS styling",
+                  "They run faster in the browser than divs",
+                  "They improve accessibility and help search engines understand the page",
+                  "They are required for CSS to work at all"
+                ],
+                "correctIndex": 2,
+                "explanation": "Semantic tags describe the meaning of content, which helps screen readers and search engines, unlike generic divs."
+              },
+              {
+                "questionText": "Which CSS property aligns flex items along the main axis, such as spacing them evenly across a row?",
+                "options": ["align-items", "flex-wrap", "justify-content", "flex-direction"],
+                "correctIndex": 2,
+                "explanation": "justify-content controls alignment along the main axis, with values like space-between and center."
+              }
+            ]
+          }
+        },
+        {
+          "title": "JavaScript Essentials",
+          "description": "Get hands-on with core JavaScript concepts including variables, functions, control flow, and basic DOM manipulation to make web pages interactive.",
+          "sortOrder": 2,
+          "tier": "premium",
+          "status": "draft",
+          "lessons": [
+            {
+              "title": "JavaScript Variables and Data Types",
+              "contentBody": "# JavaScript Variables and Data Types\n\nJavaScript brings interactivity to web pages, and everything starts with **variables** — named containers that store data your program can use and change.\n\n## Declaring Variables\n\nModern JavaScript offers three keywords for declaring variables:\n\n- `let` creates a variable that can be reassigned later, and is the most common choice\n- `const` creates a variable that **cannot** be reassigned after its initial value is set, ideal for values that shouldn't change\n- `var` is the older way of declaring variables and is mostly avoided in modern code due to confusing scoping rules\n\n## Primitive Data Types\n\nJavaScript has several core data types:\n\n- **String** — text wrapped in quotes, like `\"hello\"`\n- **Number** — both whole numbers and decimals, like `42` or `3.14`\n- **Boolean** — either `true` or `false`\n- **Undefined** — a variable that has been declared but not yet given a value\n- **Null** — an intentional absence of any value\n\n## Type Checking\n\nThe `typeof` operator lets you check a variable's data type at any point in your code, which is useful for debugging unexpected behavior. JavaScript is **dynamically typed**, meaning a variable's type can change as your program runs, unlike strictly typed languages.\n\n## Naming Conventions\n\nVariable names should be descriptive and follow **camelCase** convention, like `userAge` or `totalPrice`, rather than vague names like `x` or `data1`. Good naming makes code far easier to read and maintain, especially in larger projects.\n\n## Why It Matters\n\nVariables are the building blocks of every JavaScript program — from storing a user's name to tracking the score in a game. Mastering how and when to use `let` versus `const`, along with recognizing each data type, sets the foundation for everything that follows in JavaScript.",
+              "durationMins": 25,
+              "sortOrder": 1,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Practice: Declare and Log Variables",
+                  "description": "Create five variables representing different data types and log each one along with its typeof result to the console.",
+                  "category": "Coding",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "Functions and Control Flow",
+              "contentBody": "# Functions and Control Flow\n\nFunctions let you package a block of code into a reusable unit, while control flow statements let your program make decisions and repeat actions.\n\n## Defining Functions\n\nThere are several ways to write a function in JavaScript:\n\n- **Function declarations** use the `function` keyword followed by a name, like `function greet() { }`\n- **Function expressions** assign an anonymous function to a variable\n- **Arrow functions**, written with `=>`, offer a shorter syntax and are extremely common in modern code, like `const greet = () => { }`\n\nFunctions can accept **parameters** as inputs and use `return` to send a value back to wherever they were called.\n\n## Conditional Statements\n\nThe `if`, `else if`, and `else` statements let your program branch based on conditions. For example, an `if` block runs only when its condition evaluates to `true`, while `else` provides a fallback. The **strict equality** operator `===` is preferred over `==` because it checks both value and type, avoiding unexpected type coercion bugs.\n\n## Loops\n\nLoops repeat code multiple times:\n\n- A `for` loop is ideal when you know how many times to repeat, using a counter variable\n- A `while` loop repeats as long as a condition stays true, useful when the number of iterations isn't known in advance\n- Array methods like `.forEach()` and `.map()` offer a more modern, readable way to loop over collections\n\n## Combining Functions and Logic\n\nReal programs combine functions and control flow constantly — a function might use an `if` statement internally to decide what to return, or loop through an array to process each item. This combination is what allows JavaScript to handle dynamic, real-world logic like validating a form or updating a shopping cart total.\n\nUnderstanding functions and control flow is the turning point where static code becomes a genuinely interactive program.",
+              "durationMins": 30,
+              "sortOrder": 2,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Coding: Build a Grading Function",
+                  "description": "Write a function that takes a numeric score and uses if/else statements to return a letter grade (A, B, C, D, or F).",
+                  "category": "Coding",
+                  "xp": 20,
+                  "status": "draft"
+                },
+                {
+                  "title": "Practice: Loop Through an Array",
+                  "description": "Use a for loop and then a .forEach() call to print every item in an array of your favorite movies to the console.",
+                  "category": "Practice",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            },
+            {
+              "title": "DOM Manipulation Basics",
+              "contentBody": "# DOM Manipulation Basics\n\nThe **DOM** (Document Object Model) is how JavaScript sees and interacts with an HTML page. The browser converts your HTML into a tree of objects that JavaScript can read, change, and respond to in real time.\n\n## Selecting Elements\n\nBefore you can change anything, you need to select it. The most common methods are:\n\n- `document.querySelector()` selects the first element matching a CSS selector\n- `document.querySelectorAll()` selects all matching elements as a list\n- `document.getElementById()` selects a single element by its unique ID\n\n## Changing Content and Styles\n\nOnce an element is selected, JavaScript can modify it directly:\n\n- `.textContent` or `.innerHTML` changes what's displayed inside an element\n- `.style.property` changes individual CSS properties, like `element.style.color = \"blue\"`\n- `.classList.add()` and `.classList.remove()` toggle CSS classes, which is generally preferred over inline styles for keeping styling organized\n\n## Handling Events\n\n**Events** let your page respond to user actions like clicks, typing, or scrolling. The `addEventListener()` method attaches a function to run whenever a specific event occurs, such as `button.addEventListener(\"click\", handleClick)`. This is the core mechanism behind every interactive button, form, and menu on the modern web.\n\n## Creating and Removing Elements\n\nJavaScript can also build new HTML on the fly using `document.createElement()`, then insert it into the page with methods like `.appendChild()`. Elements can later be removed with `.remove()`, allowing pages to update dynamically without a full reload.\n\n## Putting It Together\n\nDOM manipulation is what separates a static page from a true web application — it's how a to-do list adds new items, how a form shows validation errors, and how a button click changes what's on screen, all without ever leaving the page.",
+              "durationMins": 35,
+              "sortOrder": 3,
+              "status": "draft",
+              "tasks": [
+                {
+                  "title": "Coding: Build a Click Counter",
+                  "description": "Create a button and a counter display. Use addEventListener so each click increases the counter and updates the page text.",
+                  "category": "Coding",
+                  "xp": 25,
+                  "status": "draft"
+                },
+                {
+                  "title": "Practice: Toggle a CSS Class",
+                  "description": "Add a button that toggles a 'highlight' class on a paragraph using classList.toggle() when clicked.",
+                  "category": "Practice",
+                  "xp": 10,
+                  "status": "draft"
+                }
+              ]
+            }
+          ],
+          "quiz": {
+            "title": "JavaScript Essentials Quiz",
+            "passingScore": 70,
+            "status": "draft",
+            "questions": [
+              {
+                "questionText": "Which keyword should you use to declare a variable whose value should never be reassigned?",
+                "options": ["let", "var", "const", "static"],
+                "correctIndex": 2,
+                "explanation": "const creates a variable that cannot be reassigned after its initial value is set."
+              },
+              {
+                "questionText": "What does the strict equality operator (===) check that the loose equality operator (==) does not?",
+                "options": [
+                  "Whether the variable has been declared with let or const",
+                  "Whether the values have the same type, not just the same value",
+                  "Whether the values are stored in the same memory location",
+                  "Whether the comparison happens inside a function"
+                ],
+                "correctIndex": 1,
+                "explanation": "=== checks both value and type, avoiding the type coercion that == can perform, like '5' == 5 being true."
+              },
+              {
+                "questionText": "Which method would you use to select the first HTML element matching a given CSS selector?",
+                "options": ["document.createElement()", "document.querySelector()", "document.addEventListener()", "document.getStyle()"],
+                "correctIndex": 1,
+                "explanation": "document.querySelector() returns the first element matching the provided CSS selector."
+              },
+              {
+                "questionText": "What is the purpose of addEventListener() in JavaScript?",
+                "options": [
+                  "To declare a new variable that listens for changes",
+                  "To attach a function that runs when a specific event, like a click, occurs",
+                  "To create a new HTML element on the page",
+                  "To loop through every item in an array"
+                ],
+                "correctIndex": 1,
+                "explanation": "addEventListener() attaches a callback function that executes whenever the specified event fires on an element."
+              },
+              {
+                "questionText": "In a for loop versus a while loop, when is a for loop typically the better choice?",
+                "options": [
+                  "When the number of iterations is unknown ahead of time",
+                  "When you only need to run the code once",
+                  "When you know in advance how many times you need to repeat the code",
+                  "When you are working with strings instead of arrays"
+                ],
+                "correctIndex": 2,
+                "explanation": "A for loop is ideal when the number of repetitions is known in advance, since it has a built-in counter."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "prompt": "Create a standalone quiz to test beginner JavaScript fundamentals.",
+  "output": {
+    "quiz": {
+      "title": "JavaScript Fundamentals Quiz",
+      "passingScore": 70,
+      "status": "draft",
+      "questions": [
+        {
+          "questionText": "Which keyword is used to declare a variable that cannot be reassigned after its initial value is set?",
+          "options": [
+            "var",
+            "let",
+            "const",
+            "static"
+          ],
+          "correctIndex": 2,
+          "explanation": "const declares a block-scoped variable whose binding cannot be reassigned, unlike let and var which both allow reassignment."
+        },
+        {
+          "questionText": "What will typeof [] return in JavaScript?",
+          "options": [
+            "\"array\"",
+            "\"object\"",
+            "\"undefined\"",
+            "\"list\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Arrays are a specialized type of object in JavaScript, so typeof an array returns \"object\", not \"array\"."
+        },
+        {
+          "questionText": "Which method adds one or more elements to the end of an array and returns the new length?",
+          "options": [
+            "array.push()",
+            "array.pop()",
+            "array.shift()",
+            "array.concat()"
+          ],
+          "correctIndex": 0,
+          "explanation": "push() appends elements to the end of an array and returns the array's updated length. pop() removes from the end, shift() removes from the start, and concat() merges arrays without mutating the original."
+        },
+        {
+          "questionText": "What is the result of comparing 5 == \"5\" in JavaScript?",
+          "options": [
+            "false, because they are different types",
+            "true, because == performs type coercion before comparing",
+            "An error is thrown",
+            "undefined"
+          ],
+          "correctIndex": 1,
+          "explanation": "The loose equality operator (==) coerces operands to the same type before comparing, so the number 5 and the string \"5\" are considered equal. Using === would return false instead."
+        },
+        {
+          "questionText": "Inside a regular (non-arrow) function declared as a method on an object, what does the 'this' keyword refer to when the method is called as obj.method()?",
+          "options": [
+            "The global window object",
+            "The function itself",
+            "The object the method was called on",
+            "undefined, always"
+          ],
+          "correctIndex": 2,
+          "explanation": "When a regular function is invoked as a method (obj.method()), 'this' is bound to the object before the dot at call time. Arrow functions behave differently because they inherit 'this' from their enclosing scope instead."
+        }
+      ]
+    }
+  }
+}
